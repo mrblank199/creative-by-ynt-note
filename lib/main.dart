@@ -242,14 +242,14 @@ class _NotesPageState extends State<NotesPage> {
       body: Padding(
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 90),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('A little space for every idea.', style: TextStyle(color: Colors.white.withValues(alpha: .55))),
+          Text('A little space for every idea.', style: TextStyle(color: Colors.white.withOpacity(.55))),
           const SizedBox(height: 14),
           TextField(onChanged: (v) => setState(() => query = v), decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Search notes')),
           const SizedBox(height: 10),
           if (syncMessage != null) Align(alignment: Alignment.centerRight, child: Text(syncMessage!, style: const TextStyle(fontSize: 11, color: Colors.white38))),
           const SizedBox(height: 8),
           Expanded(child: loading ? const Center(child: CircularProgressIndicator()) : filtered.isEmpty
-            ? Center(child: Text('No notes yet. Create your first note.', style: TextStyle(color: Colors.white.withValues(alpha: .55))))
+            ? Center(child: Text('No notes yet. Create your first note.', style: TextStyle(color: Colors.white.withOpacity(.55))))
             : ListView.separated(
                 itemCount: filtered.length,
                 separatorBuilder: (_, __) => const SizedBox(height: 10),
